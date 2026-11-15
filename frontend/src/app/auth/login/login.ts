@@ -33,6 +33,10 @@ export class LoginComponent implements OnInit {
 
   ngOnInit() {
     if (isPlatformBrowser(this.platformId)) {
+      // Clear any stale tokens on the login screen so new logins start fresh
+      localStorage.removeItem('token');
+      localStorage.removeItem('role');
+
       // Check if the user already has a preference saved in their browser
       if (
         localStorage.getItem('theme') === 'dark' ||

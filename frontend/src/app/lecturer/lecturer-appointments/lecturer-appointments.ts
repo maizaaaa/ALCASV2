@@ -60,67 +60,10 @@ export class LecturerAppointmentsComponent implements OnInit, OnDestroy {
   } = {};
 
   // Student Info Modal State
+  studentDatabase: { [key: string]: any } = {};
   showStudentModal = false;
   selectedStudentInfo: any = null;
 
-  studentDatabase: { [key: string]: any } = {
-    'Siti Nurhaliza': {
-      name: 'Siti Nurhaliza',
-      matric: 'S12347',
-      program: 'Bachelor of Computer Science (Software Engineering)',
-      faculty: 'School of Computing & IT',
-      yearSemester: 'Year 3, Semester 2',
-      cgpa: '3.85',
-      email: 'siti.nurhaliza@student.university.edu',
-      phone: '+60 17-890 1234',
-      advisor: 'Dr. Ahmad Fauzi (FYP Supervisor)',
-      completedSessions: 4,
-      attendanceRate: '100%',
-      lastTopic: 'Chapter 1 Methodology Review',
-    },
-    'Muthu Kumar': {
-      name: 'Muthu Kumar',
-      matric: 'S12348',
-      program: 'Bachelor of Information Technology (Cybersecurity)',
-      faculty: 'School of Computing & IT',
-      yearSemester: 'Year 2, Semester 1',
-      cgpa: '3.62',
-      email: 'muthu.kumar@student.university.edu',
-      phone: '+60 12-987 6543',
-      advisor: 'Dr. Ahmad Fauzi',
-      completedSessions: 2,
-      attendanceRate: '100%',
-      lastTopic: 'Pointers & Dynamic Memory Allocation',
-    },
-    'Nur Amirah': {
-      name: 'Nur Amirah',
-      matric: 'S12345',
-      program: 'Bachelor of Computer Science (Software Engineering)',
-      faculty: 'School of Computing & IT',
-      yearSemester: 'Year 4, Semester 1',
-      cgpa: '3.91',
-      email: 'nur.amirah@student.university.edu',
-      phone: '+60 13-456 7890',
-      advisor: 'Dr. Ahmad Fauzi (FYP Supervisor)',
-      completedSessions: 6,
-      attendanceRate: '100%',
-      lastTopic: 'System Architecture & ER Diagram Review',
-    },
-    'Jason Lee': {
-      name: 'Jason Lee',
-      matric: 'S12346',
-      program: 'Bachelor of Software Engineering',
-      faculty: 'School of Computing & IT',
-      yearSemester: 'Year 3, Semester 2',
-      cgpa: '3.70',
-      email: 'jason.lee@student.university.edu',
-      phone: '+60 19-234 5678',
-      advisor: 'Dr. Ahmad Fauzi',
-      completedSessions: 3,
-      attendanceRate: '100%',
-      lastTopic: 'Software Engineering Career & Internship Options',
-    },
-  };
 
   appointments: Appointment[] = [];
   private apptSub!: Subscription;
@@ -169,11 +112,8 @@ export class LecturerAppointmentsComponent implements OnInit, OnDestroy {
         console.log('REAL LECTURER CONSULTATIONS:', consultations);
 
         if (!consultations || consultations.length === 0) {
-          const fallback = this.appointmentService.getAppointments();
-          if (fallback && fallback.length > 0) {
-            this.setAppointmentsFromList(fallback);
-            return;
-          }
+          this.setAppointmentsFromList([]);
+          return;
         }
 
         const mapped = consultations.map((consultation) => {
@@ -234,9 +174,8 @@ export class LecturerAppointmentsComponent implements OnInit, OnDestroy {
         this.setAppointmentsFromList(mapped);
       },
       error: (error) => {
-        console.error('FAILED TO LOAD LECTURER CONSULTATIONS, using fallback:', error);
-        const fallback = this.appointmentService.getAppointments();
-        this.setAppointmentsFromList(fallback);
+        console.error('FAILED TO LOAD LECTURER CONSULTATIONS:', error);
+        this.setAppointmentsFromList([]);
       },
     });
   }
@@ -355,22 +294,32 @@ export class LecturerAppointmentsComponent implements OnInit, OnDestroy {
   }
 
   getStudentInfo(studentName: string) {
-    return (
-      this.studentDatabase[studentName] || {
-        name: studentName,
-        matric: 'S12399',
-        program: 'Bachelor of Computer Science (Software Engineering)',
-        faculty: 'School of Computing & IT',
-        yearSemester: 'Year 3, Semester 1',
-        cgpa: '3.75',
-        email: `${studentName.toLowerCase().replace(/\s+/g, '.')}@student.university.edu`,
-        phone: '+60 12-345 6789',
-        advisor: 'Dr. Ahmad Fauzi (FYP Advisor)',
-        completedSessions: 3,
-        attendanceRate: '100%',
-        lastTopic: 'General Academic Consultation',
-      }
-    );
+    if (this.studentDatabase && this.studentDatabase[studentName]) {
+      return this.studentDatabase[studentName];
+    }
+
+    const appt = this.appointments.find((a) => a.student === studentName);
+    const matric = appt?.studentMatric || appt?.matric || '-';
+    const email = matric && matric !== '-'
+      ? `${matric.toLowerCase()}@student.uum.edu.my`
+      : (studentName ? `${studentName.toLowerCase().replace(/\s+/g, '.')}@student.uum.edu.my` : '-');
+
+    return {
+      name: studentName || 'Student',
+      matric: matric,
+      program: 'Undergraduate Program',
+      faculty: appt?.school || 'School of Computing',
+      yearSemester: '-',
+      cgpa: '-',
+      email: email,
+      phone: '-',
+      advisor: '-',
+      completedSessions: this.appointments.filter(
+        (a) => a.student === studentName && (a.status === 'COMPLETED' || a.status === 'UPCOMING')
+      ).length,
+      attendanceRate: '100%',
+      lastTopic: appt?.reason || appt?.type || '-',
+    };
   }
 
   openStudentModal(studentName: string) {

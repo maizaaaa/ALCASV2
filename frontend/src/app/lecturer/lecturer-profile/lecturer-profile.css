@@ -1289,3 +1289,77 @@ html.dark .preset-pill.active {
   border-color: #2dd4bf;
   color: #ffffff;
 }
+
+/* Schedule Consultation Hours Sync */
+.label-with-action {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.label-with-action label {
+  margin-bottom: 0 !important;
+}
+
+.btn-sync-schedule {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(15, 118, 110, 0.1);
+  color: #0f766e;
+  border: 1px solid rgba(15, 118, 110, 0.25);
+  border-radius: 6px;
+  padding: 3px 8px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-sync-schedule:hover {
+  background: #0f766e;
+  color: #ffffff;
+  border-color: #0f766e;
+  transform: translateY(-1px);
+}
+
+.btn-sync-schedule svg {
+  transition: transform 0.3s ease;
+}
+
+.btn-sync-schedule:hover svg {
+  transform: rotate(180deg);
+}
+
+.schedule-derived-hint {
+  display: block;
+  font-size: 11px;
+  color: #64748b;
+  margin-top: 5px;
+  line-height: 1.4;
+}
+
+.schedule-derived-hint strong {
+  color: #0f766e;
+}
+
+html.dark .btn-sync-schedule {
+  background: rgba(45, 212, 191, 0.15);
+  color: #2dd4bf;
+  border-color: rgba(45, 212, 191, 0.3);
+}
+
+html.dark .btn-sync-schedule:hover {
+  background: #0f766e;
+  color: #ffffff;
+  border-color: #2dd4bf;
+}
+
+html.dark .schedule-derived-hint {
+  color: #94a3b8;
+}
+
+html.dark .schedule-derived-hint strong {
+  color: #2dd4bf;
+}

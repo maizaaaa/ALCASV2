@@ -4,6 +4,7 @@ import { Router } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { SidebarLect } from '../../shared/sidebar-lect/sidebar-lect';
 import { LecturerProfileService } from '../../services/lecturer-profile.service';
+import { ConsultationService } from '../../services/consultation.service';
 import { LecturerNotificationService } from '../../services/lecturer-notification.service';
 
 @Component({
@@ -19,6 +20,7 @@ export class LecturerProfileComponent implements OnInit {
   // Profile Data
   profile: any = null;
   showPhotoOptions: boolean = false;
+  scheduleDerivedHours: string = '';
 
   // Consultation & Notification Preferences
   preferences = {
@@ -39,12 +41,14 @@ export class LecturerProfileComponent implements OnInit {
   constructor(
     private router: Router,
     private lecturerProfileService: LecturerProfileService,
+    private consultationService: ConsultationService,
     private lecturerNotificationService: LecturerNotificationService,
     private cdr: ChangeDetectorRef,
   ) {}
 
   ngOnInit(): void {
     this.loadProfile();
+    this.loadScheduleHours();
   }
 
   loadProfile(): void {
@@ -55,6 +59,10 @@ export class LecturerProfileComponent implements OnInit {
         this.profile = data;
 
         console.log('PROFILE AFTER ASSIGN:', this.profile);
+
+        if (this.scheduleDerivedHours && (!this.profile.officeHours || !this.profile.officeHours.trim())) {
+          this.profile.officeHours = this.scheduleDerivedHours;
+        }
 
         const rawBlockedDays = data.blockedDays;
         let parsedBlockedDays: string[] = [];
@@ -326,6 +334,226 @@ export class LecturerProfileComponent implements OnInit {
           }
         },
       });
+  }
+
+  loadScheduleHours(): void {
+    this.lecturerProfileService.getMySchedule().subscribe({
+      next: (schedules) => {
+        this.consultationService.getLecturerConsultations().subscribe({
+          next: (consultations) => {
+            this.scheduleDerivedHours = this.deriveOfficeHoursFromSchedule(schedules, consultations);
+            if (
+              this.profile &&
+              (!this.profile.officeHours || !this.profile.officeHours.trim()) &&
+              this.scheduleDerivedHours
+            ) {
+              this.profile.officeHours = this.scheduleDerivedHours;
+            }
+            this.cdr.detectChanges();
+          },
+          error: () => {
+            this.scheduleDerivedHours = this.deriveOfficeHoursFromSchedule(schedules, []);
+            if (
+              this.profile &&
+              (!this.profile.officeHours || !this.profile.officeHours.trim()) &&
+              this.scheduleDerivedHours
+            ) {
+              this.profile.officeHours = this.scheduleDerivedHours;
+            }
+            this.cdr.detectChanges();
+          },
+        });
+      },
+      error: (error) => {
+        console.warn('Failed to load schedule for office hours sync:', error);
+      },
+    });
+  }
+
+  deriveOfficeHoursFromSchedule(schedules: any[], consultations: any[] = []): string {
+    if (!schedules || schedules.length === 0) return '';
+
+    const dayOrder = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+    const shortDayMap: { [key: string]: string } = {
+      Sunday: 'Sun',
+      Monday: 'Mon',
+      Tuesday: 'Tue',
+      Wednesday: 'Wed',
+      Thursday: 'Thu',
+      Friday: 'Fri',
+      Saturday: 'Sat',
+    };
+
+    const toMinutes = (timeStr: string): number => {
+      if (!timeStr) return 0;
+      const clean = timeStr.trim().toUpperCase();
+      const isPM = clean.includes('PM');
+      const isAM = clean.includes('AM');
+      const parts = clean.replace(/AM|PM/g, '').trim().split(':');
+      let h = parseInt(parts[0], 10) || 0;
+      const m = parseInt(parts[1], 10) || 0;
+      if (isPM && h < 12) h += 12;
+      if (isAM && h === 12) h = 0;
+      return h * 60 + m;
+    };
+
+    const fromMinutes = (mins: number): string => {
+      let h = Math.floor(mins / 60);
+      const m = mins % 60;
+      const ampm = h >= 12 ? 'PM' : 'AM';
+      h = h % 12 || 12;
+      const mStr = m < 10 ? '0' + m : m.toString();
+      return `${h}:${mStr} ${ampm}`;
+    };
+
+    // 1. Collect busy/class times from schedule per day
+    const busyTimesByDay: { [day: string]: { start: number; end: number }[] } = {};
+    for (const s of schedules) {
+      const type = (s.slotType || s.type || '').toUpperCase();
+      if (type === 'CLASS' || type === 'BUSY') {
+        const rawDay = (s.dayOfWeek || s.day || '').trim();
+        const matchedDay = dayOrder.find((d) => d.toLowerCase() === rawDay.toLowerCase()) || rawDay;
+        if (!busyTimesByDay[matchedDay]) busyTimesByDay[matchedDay] = [];
+        busyTimesByDay[matchedDay].push({
+          start: toMinutes(s.startTime),
+          end: toMinutes(s.endTime),
+        });
+      }
+    }
+
+    // 2. Collect booked student consultation appointments per day
+    const activeConsultations = (consultations || []).filter((c) => {
+      const st = (c.status || '').toUpperCase();
+      return st === 'CONFIRMED' || st === 'PENDING' || st === 'UPCOMING' || st === 'RESCHEDULE_REQUEST';
+    });
+
+    const bookedAppointmentsByDay: { [day: string]: { start: number; end: number }[] } = {};
+    for (const c of activeConsultations) {
+      if (!c.scheduledDate || !c.scheduledTime) continue;
+      const dObj = new Date(c.scheduledDate);
+      if (isNaN(dObj.getTime())) continue;
+      const dayName = dayOrder[dObj.getDay()];
+      if (!bookedAppointmentsByDay[dayName]) bookedAppointmentsByDay[dayName] = [];
+      const apptStart = toMinutes(c.scheduledTime);
+      bookedAppointmentsByDay[dayName].push({
+        start: apptStart,
+        end: apptStart + 45,
+      });
+    }
+
+    // 3. Process AVAILABLE schedule slots and find free non-clashing intervals
+    const availableSlots = schedules.filter((s) => {
+      const type = (s.slotType || s.type || '').toUpperCase();
+      return type === 'AVAILABLE' || type.includes('CONSULTATION');
+    });
+
+    const freeSlots: { day: string; start: number; end: number; duration: number }[] = [];
+
+    for (const slot of availableSlots) {
+      const rawDay = (slot.dayOfWeek || slot.day || '').trim();
+      const day = dayOrder.find((d) => d.toLowerCase() === rawDay.toLowerCase()) || rawDay;
+      let slotStart = toMinutes(slot.startTime);
+      let slotEnd = toMinutes(slot.endTime);
+      if (slotEnd <= slotStart) continue;
+
+      // Check clash with internal CLASS/BUSY slots
+      const dayBusy = busyTimesByDay[day] || [];
+      for (const b of dayBusy) {
+        if (slotStart < b.end && slotEnd > b.start) {
+          if (slotStart < b.start) {
+            slotEnd = Math.min(slotEnd, b.start);
+          } else {
+            slotStart = Math.max(slotStart, b.end);
+          }
+        }
+      }
+
+      if (slotEnd <= slotStart + 15) continue;
+
+      // Check clash with student booked consultations
+      const dayBookings = bookedAppointmentsByDay[day] || [];
+      let hasBookingClash = false;
+      for (const bk of dayBookings) {
+        if (slotStart < bk.end && slotEnd > bk.start) {
+          hasBookingClash = true;
+          break;
+        }
+      }
+
+      if (!hasBookingClash) {
+        freeSlots.push({
+          day,
+          start: slotStart,
+          end: slotEnd,
+          duration: slotEnd - slotStart,
+        });
+      }
+    }
+
+    // Sort by day order
+    freeSlots.sort((a, b) => {
+      const dayDiff = dayOrder.indexOf(a.day) - dayOrder.indexOf(b.day);
+      if (dayDiff !== 0) return dayDiff;
+      return a.start - b.start;
+    });
+
+    // Pick exactly 2 date & time slots (distinct days preferred)
+    const selectedSlots: { day: string; start: number; end: number }[] = [];
+    const usedDays = new Set<string>();
+
+    for (const fs of freeSlots) {
+      if (!usedDays.has(fs.day)) {
+        selectedSlots.push(fs);
+        usedDays.add(fs.day);
+        if (selectedSlots.length === 2) break;
+      }
+    }
+
+    if (selectedSlots.length < 2) {
+      for (const fs of freeSlots) {
+        if (!selectedSlots.includes(fs)) {
+          selectedSlots.push(fs);
+          if (selectedSlots.length === 2) break;
+        }
+      }
+    }
+
+    // Format the 2 picked slots (e.g. "Mon: 9:00 AM - 10:00 AM, Wed: 2:30 PM - 5:30 PM")
+    const resultParts: string[] = selectedSlots.map((s) => {
+      const shortDay = shortDayMap[s.day] || s.day;
+      return `${shortDay}: ${fromMinutes(s.start)} - ${fromMinutes(s.end)}`;
+    });
+
+    return resultParts.join(', ');
+  }
+
+  syncHoursFromSchedule(): void {
+    if (this.scheduleDerivedHours) {
+      if (!this.profile) return;
+      this.profile.officeHours = this.scheduleDerivedHours;
+      this.cdr.detectChanges();
+      this.lecturerNotificationService.showToast(
+        'Consultation Hours Synced',
+        'Office consultation hours updated from your schedule free time. Click Save Changes to confirm.',
+        'info'
+      );
+    } else {
+      this.loadScheduleHours();
+    }
+  }
+
+  formatTime12h(timeStr: string): string {
+    if (!timeStr) return '';
+    if (timeStr.includes('AM') || timeStr.includes('PM')) {
+      return timeStr.trim();
+    }
+    const parts = timeStr.split(':');
+    if (parts.length < 2) return timeStr;
+    let h = parseInt(parts[0], 10);
+    const m = parts[1];
+    const ampm = h >= 12 ? 'PM' : 'AM';
+    h = h % 12 || 12;
+    return `${h}:${m} ${ampm}`;
   }
 
   onLogout() {

@@ -20,7 +20,8 @@
         <div class="profile-sidebar">
           <div class="glass-card content-card text-center">
             <div class="avatar-container" (click)="showPhotoOptions = true" title="Profile Picture">
-              <img *ngIf="profile?.avatarUrl" [src]="profile.avatarUrl" class="avatar-large image" alt="Profile Picture">
+              <img *ngIf="profile?.avatarUrl" [src]="profile.avatarUrl" class="avatar-large image"
+                alt="Profile Picture">
 
               <div *ngIf="!profile?.avatarUrl" class="avatar-large initials">
                 {{ profile?.user?.fullName ? profile.user.fullName.charAt(0) : 'L' }}
@@ -37,18 +38,14 @@
               </div>
             </div>
 
-            <div
-              *ngIf="showPhotoOptions"
-              class="photo-options-backdrop"
-              (click)="showPhotoOptions = false">
+            <div *ngIf="showPhotoOptions" class="photo-options-backdrop" (click)="showPhotoOptions = false">
 
-              <div
-                class="photo-options"
-                (click)="$event.stopPropagation()">
+              <div class="photo-options" (click)="$event.stopPropagation()">
 
                 <button type="button" class="modal-close-btn" (click)="showPhotoOptions = false" title="Close">
                   <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12">
+                    </path>
                   </svg>
                 </button>
 
@@ -64,10 +61,7 @@
                 </div>
 
                 <div class="photo-modal-actions">
-                  <button
-                    type="button"
-                    class="btn-photo-action btn-upload-photo"
-                    (click)="changeProfilePicture()">
+                  <button type="button" class="btn-photo-action btn-upload-photo" (click)="changeProfilePicture()">
                     <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                         d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path>
@@ -75,22 +69,17 @@
                     <span>Upload New Photo</span>
                   </button>
 
-                  <button
-                    *ngIf="profile.avatarUrl"
-                    type="button"
-                    class="btn-photo-action btn-remove-photo"
+                  <button *ngIf="profile.avatarUrl" type="button" class="btn-photo-action btn-remove-photo"
                     (click)="removeProfilePicture()">
                     <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                        d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                        d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16">
+                      </path>
                     </svg>
                     <span>Remove Photo</span>
                   </button>
 
-                  <button
-                    type="button"
-                    class="btn-photo-action btn-cancel-photo"
-                    (click)="showPhotoOptions = false">
+                  <button type="button" class="btn-photo-action btn-cancel-photo" (click)="showPhotoOptions = false">
                     Cancel
                   </button>
                 </div>
@@ -212,9 +201,11 @@
                   placeholder="e.g. Block A, Room BK-34">
               </div>
               <div class="form-group flex-1">
-                <label>Office Consultation Hours</label>
+                <div class="label-with-action">
+                  <label>Office Consultation Hours</label>
+                </div>
                 <input type="text" [(ngModel)]="profile.officeHours" class="modern-input"
-                  placeholder="e.g. Mon & Wed: 10:00 AM - 12:00 PM">
+                  placeholder="e.g. Mon: 9:00 AM - 10:00 AM, Wed: 2:30 PM - 5:30 PM">
               </div>
             </div>
 
@@ -273,23 +264,21 @@
                 <div class="pref-header-block">
                   <div class="pref-text">
                     <span class="pref-title">Block Consultation Days</span>
-                    <span class="pref-desc">Directly select specific days to block out so students cannot book consultation slots on those days:</span>
+                    <span class="pref-desc">Directly select specific days to block out so students cannot book
+                      consultation slots on those days:</span>
                   </div>
 
                   <div class="preset-pill-group">
-                    <button type="button" class="preset-pill"
-                            [class.active]="isPresetActive('SUN_THU')"
-                            (click)="applyPreset('SUN_THU')">
+                    <button type="button" class="preset-pill" [class.active]="isPresetActive('SUN_THU')"
+                      (click)="applyPreset('SUN_THU')">
                       Sunday – Thursday (Block Fri & Sat)
                     </button>
-                    <button type="button" class="preset-pill"
-                            [class.active]="isPresetActive('MON_FRI')"
-                            (click)="applyPreset('MON_FRI')">
+                    <button type="button" class="preset-pill" [class.active]="isPresetActive('MON_FRI')"
+                      (click)="applyPreset('MON_FRI')">
                       Monday – Friday (Block Sat & Sun)
                     </button>
-                    <button type="button" class="preset-pill"
-                            [class.active]="isPresetActive('NONE')"
-                            (click)="applyPreset('NONE')">
+                    <button type="button" class="preset-pill" [class.active]="isPresetActive('NONE')"
+                      (click)="applyPreset('NONE')">
                       No Days Blocked (All Available)
                     </button>
                   </div>
@@ -300,14 +289,13 @@
                   <label class="day-select-box" [class.blocked]="isDayBlocked('FRIDAY')">
                     <div class="day-box-header">
                       <span class="day-abbr">FRI</span>
-                      <input type="checkbox"
-                             [checked]="isDayBlocked('FRIDAY')"
-                             (change)="toggleBlockedDay('FRIDAY')"
-                             class="day-checkbox">
+                      <input type="checkbox" [checked]="isDayBlocked('FRIDAY')" (change)="toggleBlockedDay('FRIDAY')"
+                        class="day-checkbox">
                     </div>
                     <div class="day-box-body">
                       <span class="day-title">Friday</span>
-                      <span class="day-status">{{ isDayBlocked('FRIDAY') ? 'Blocked from booking' : 'Available for booking' }}</span>
+                      <span class="day-status">{{ isDayBlocked('FRIDAY') ? 'Blocked from booking' : 'Available for
+                        booking' }}</span>
                     </div>
                   </label>
 
@@ -315,14 +303,13 @@
                   <label class="day-select-box" [class.blocked]="isDayBlocked('SATURDAY')">
                     <div class="day-box-header">
                       <span class="day-abbr">SAT</span>
-                      <input type="checkbox"
-                             [checked]="isDayBlocked('SATURDAY')"
-                             (change)="toggleBlockedDay('SATURDAY')"
-                             class="day-checkbox">
+                      <input type="checkbox" [checked]="isDayBlocked('SATURDAY')"
+                        (change)="toggleBlockedDay('SATURDAY')" class="day-checkbox">
                     </div>
                     <div class="day-box-body">
                       <span class="day-title">Saturday</span>
-                      <span class="day-status">{{ isDayBlocked('SATURDAY') ? 'Blocked from booking' : 'Available for booking' }}</span>
+                      <span class="day-status">{{ isDayBlocked('SATURDAY') ? 'Blocked from booking' : 'Available for
+                        booking' }}</span>
                     </div>
                   </label>
 
@@ -330,14 +317,13 @@
                   <label class="day-select-box" [class.blocked]="isDayBlocked('SUNDAY')">
                     <div class="day-box-header">
                       <span class="day-abbr">SUN</span>
-                      <input type="checkbox"
-                             [checked]="isDayBlocked('SUNDAY')"
-                             (change)="toggleBlockedDay('SUNDAY')"
-                             class="day-checkbox">
+                      <input type="checkbox" [checked]="isDayBlocked('SUNDAY')" (change)="toggleBlockedDay('SUNDAY')"
+                        class="day-checkbox">
                     </div>
                     <div class="day-box-body">
                       <span class="day-title">Sunday</span>
-                      <span class="day-status">{{ isDayBlocked('SUNDAY') ? 'Blocked from booking' : 'Available for booking' }}</span>
+                      <span class="day-status">{{ isDayBlocked('SUNDAY') ? 'Blocked from booking' : 'Available for
+                        booking' }}</span>
                     </div>
                   </label>
                 </div>

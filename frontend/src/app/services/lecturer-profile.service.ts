@@ -14,6 +14,10 @@ export class LecturerProfileService {
     return this.http.get<any>(`${this.apiUrl}/me`);
   }
 
+  getMySchedule(): Observable<any[]> {
+    return this.http.get<any[]>('http://localhost:8080/api/lecturer-availability/schedule/me');
+  }
+
   updateMyProfile(profile: any): Observable<any> {
     return this.http.put<any>(`${this.apiUrl}/me`, profile);
   }

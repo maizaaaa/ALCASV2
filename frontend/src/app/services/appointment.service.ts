@@ -43,7 +43,8 @@ export interface Appointment {
   webexInput?: string;
 }
 
-const INITIAL_APPOINTMENTS: Appointment[] = [
+const INITIAL_APPOINTMENTS: Appointment[] = [];
+const OLD_INITIAL_APPOINTMENTS: Appointment[] = [
   // PENDING REQUESTS
   {
     id: 'REQ-01',
@@ -160,12 +161,6 @@ export class AppointmentService {
           if (Array.isArray(parsed)) {
             // Purge any old dummy history records from localStorage
             parsed = parsed.filter((a) => !DUMMY_HISTORY_IDS.has(a.id));
-
-            // Ensure sample reschedule request REQ-03 is present in cached data if needed
-            if (!parsed.some((a) => a.id === 'REQ-03')) {
-              const req03 = INITIAL_APPOINTMENTS.find((a) => a.id === 'REQ-03');
-              if (req03) parsed.unshift(req03);
-            }
             this.appointmentsSubject.next(parsed);
             this.saveAppointments(parsed);
             return;

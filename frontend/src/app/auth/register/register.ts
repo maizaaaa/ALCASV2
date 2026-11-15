@@ -139,12 +139,61 @@ export class RegisterComponent implements OnInit {
     }
   }
 
+  isUniversityEmail(email?: string): boolean {
+    const target = (email !== undefined ? email : this.registerData.email || '').trim().toLowerCase();
+    if (!target) return false;
+    return target.endsWith('uum.edu.my') || target.endsWith('@example.com');
+  }
+
+  get isNonUniversityEmail(): boolean {
+    const email = (this.registerData.email || '').trim().toLowerCase();
+    if (!email || !email.includes('@')) {
+      return false;
+    }
+    const parts = email.split('@');
+    if (parts.length > 1 && parts[1].length >= 2) {
+      return !this.isUniversityEmail(email);
+    }
+    return false;
+  }
+
+  get isUniversityEmailVerified(): boolean {
+    const email = (this.registerData.email || '').trim().toLowerCase();
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return emailRegex.test(email) && this.isUniversityEmail(email);
+  }
+
+  get currentSchoolDomain(): string {
+    return this.getSchoolDomain(this.registerData.schoolId);
+  }
+
+  applyUniversityDomain() {
+    const email = (this.registerData.email || '').trim();
+    const prefix = email.includes('@') ? email.split('@')[0] : email;
+    const domain = this.currentSchoolDomain;
+
+    if (prefix && prefix.length > 0) {
+      this.registerData.email = `${prefix}@${domain}`;
+    } else if (this.registerData.fullName) {
+      this.registerData.email = this.generateStudentEmail(
+        this.registerData.fullName,
+        this.registerData.schoolId
+      );
+    } else {
+      this.registerData.email = `student@${domain}`;
+    }
+    this.isEmailManuallyEdited = false;
+    this.errorMessage = '';
+    this.cdr.detectChanges();
+  }
+
   regenerateEmail() {
     this.isEmailManuallyEdited = false;
     this.registerData.email = this.generateStudentEmail(
       this.registerData.fullName,
       this.registerData.schoolId
     );
+    this.errorMessage = '';
     this.cdr.detectChanges();
   }
 
@@ -381,6 +430,11 @@ export class RegisterComponent implements OnInit {
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(emailTrimmed)) {
       this.errorMessage = 'Please enter a valid email address (e.g. nur_aisyah@soc.uum.edu.my).';
+      return;
+    }
+
+    if (!this.isUniversityEmail(emailTrimmed)) {
+      this.errorMessage = 'Registration is restricted to official university emails ending with uum.edu.my (e.g., nur_aisyah@soc.uum.edu.my). You cannot register using personal or third-party emails because you will not be able to reset or recover your password if you forget it later.';
       return;
     }
 

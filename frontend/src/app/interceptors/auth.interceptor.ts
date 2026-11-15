@@ -10,6 +10,11 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
     return next(req);
   }
 
+  // Do not attach authorization header to public authentication endpoints
+  if (req.url.includes('/api/auth/')) {
+    return next(req);
+  }
+
   const token = localStorage.getItem('token');
   console.log('AUTH INTERCEPTOR TOKEN:', token ? 'TOKEN EXISTS' : 'NO TOKEN');
 
