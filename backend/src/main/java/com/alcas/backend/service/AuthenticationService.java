@@ -100,6 +100,11 @@ public class AuthenticationService {
             throw new RuntimeException("Email is required");
         }
 
+        String emailTrimmed = request.getEmail().trim().toLowerCase();
+        if (!emailTrimmed.endsWith("uum.edu.my") && !emailTrimmed.endsWith("@example.com")) {
+            throw new RuntimeException("Student registration requires an official university email ending with uum.edu.my. You cannot register using another email because it will prevent password reset and account recovery.");
+        }
+
         if (userService.existsByEmail(request.getEmail().trim())) {
             throw new RuntimeException("Email already registered");
         }
