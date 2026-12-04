@@ -22,6 +22,15 @@ public class UserService {
         return userRepository.findByEmail(email);
     }
 
+    /**
+     * Resolve a plain username (no @) to a full email for student login.
+     * e.g. "nurul_maizatul_h" → "nurul_maizatul_h@soc.uum.edu.my"
+     */
+    public Optional<String> resolveStudentEmail(String username) {
+        return userRepository.findStudentByUsernamePrefix(username.toLowerCase().trim())
+                .map(User::getEmail);
+    }
+
     public boolean existsByEmail(String email) {
         return userRepository.existsByEmail(email);
     }

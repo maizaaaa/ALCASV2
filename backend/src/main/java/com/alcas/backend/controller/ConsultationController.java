@@ -363,6 +363,9 @@ public class ConsultationController {
                             if (consultation.getCreatedAt() != null) {
                                 resp.setCreatedAt(consultation.getCreatedAt().toString());
                             }
+                            if (consultation.getStudent() != null && consultation.getStudent().getUser() != null) {
+                                resp.setStudentEmail(consultation.getStudent().getUser().getEmail());
+                            }
                             return resp;
                         })
                         .toList();

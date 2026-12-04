@@ -379,5 +379,15 @@ public class ConsultationResponse {
     public void setNotes(String notes) {
         this.notes = notes;
     }
+
+    private String studentEmail;
+
+    public String getStudentEmail() {
+        return studentEmail;
+    }
+
+    public void setStudentEmail(String studentEmail) {
+        this.studentEmail = studentEmail;
+    }
 }
 
