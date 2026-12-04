@@ -370,7 +370,7 @@ export class Sidebar implements OnInit, OnDestroy {
     const headers = { Authorization: authHeader };
 
     // 1. Fetch In-App DB Notifications
-    this.http.get<any[]>('http://localhost:8080/api/notifications', { headers }).subscribe({
+    this.http.get<any[]>('http://localhost:8081/api/notifications', { headers }).subscribe({
       next: (dbNotifs) => {
         if (Array.isArray(dbNotifs)) {
           dbNotifs.forEach((n) => {
@@ -398,7 +398,7 @@ export class Sidebar implements OnInit, OnDestroy {
     });
 
     // 2. Fetch Recent Consultations
-    this.http.get<any[]>('http://localhost:8080/api/admin/consultations', { headers }).subscribe({
+    this.http.get<any[]>('http://localhost:8081/api/admin/consultations', { headers }).subscribe({
       next: (consultations) => {
         if (Array.isArray(consultations)) {
           consultations.forEach((c) => {
@@ -461,7 +461,7 @@ export class Sidebar implements OnInit, OnDestroy {
     });
 
     // 3. Fetch Recent Users
-    this.http.get<any[]>('http://localhost:8080/api/admin/users', { headers }).subscribe({
+    this.http.get<any[]>('http://localhost:8081/api/admin/users', { headers }).subscribe({
       next: (users) => {
         if (Array.isArray(users)) {
           users.forEach((u) => {
@@ -493,7 +493,7 @@ export class Sidebar implements OnInit, OnDestroy {
     });
 
     // 4. Fetch Broadcast Announcements
-    this.http.get<any[]>('http://localhost:8080/api/admin/broadcasts', { headers }).subscribe({
+    this.http.get<any[]>('http://localhost:8081/api/admin/broadcasts', { headers }).subscribe({
       next: (broadcasts) => {
         if (Array.isArray(broadcasts)) {
           broadcasts.forEach((b) => {
@@ -604,7 +604,7 @@ export class Sidebar implements OnInit, OnDestroy {
       ? localStorage.getItem('token')
       : null;
     if (token) {
-      this.http.put(`http://localhost:8080/api/notifications/${id}/read`, {}, {
+      this.http.put(`http://localhost:8081/api/notifications/${id}/read`, {}, {
         headers: { Authorization: `Bearer ${token}` }
       }).subscribe({
         error: (err) => console.warn('Could not mark notification as read on backend', err)

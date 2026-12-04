@@ -164,7 +164,7 @@ export class StudentBookingComponent implements OnInit {
     private cdr: ChangeDetectorRef,
     private systemSettingsService: SystemSettingsService,
     private studentService: StudentService,
-  ) {}
+  ) { }
 
   ngOnInit(): void {
     this.updateCalendar();
@@ -257,7 +257,7 @@ export class StudentBookingComponent implements OnInit {
       headers['Authorization'] = `Bearer ${token}`;
     }
 
-    this.http.get<Lecturer[]>('http://localhost:8080/api/lecturers', { headers }).subscribe({
+    this.http.get<Lecturer[]>('http://localhost:8081/api/lecturers', { headers }).subscribe({
       next: (lecturers) => {
         this.allLecturers = lecturers;
         console.log('All lecturers loaded:', lecturers);
@@ -326,7 +326,7 @@ export class StudentBookingComponent implements OnInit {
   }
 
   loadSchools(): void {
-    this.http.get<School[]>('http://localhost:8080/api/schools').subscribe({
+    this.http.get<School[]>('http://localhost:8081/api/schools').subscribe({
       next: (schools) => {
         this.schools = schools;
 
@@ -351,7 +351,7 @@ export class StudentBookingComponent implements OnInit {
     this.http
       .get<
         BlockOutDate[]
-      >(`http://localhost:8080/api/block-out-dates/lecturer/${lecturerId}`, { headers })
+      >(`http://localhost:8081/api/block-out-dates/lecturer/${lecturerId}`, { headers })
       .subscribe({
         next: (blockOutDates) => {
           this.blockOutDates = blockOutDates;
@@ -369,7 +369,7 @@ export class StudentBookingComponent implements OnInit {
   }
 
   loadPrograms(schoolId: number): void {
-    this.http.get<Program[]>(`http://localhost:8080/api/programs/school/${schoolId}`).subscribe({
+    this.http.get<Program[]>(`http://localhost:8081/api/programs/school/${schoolId}`).subscribe({
       next: (programs) => {
         this.programs = programs;
 
@@ -399,7 +399,7 @@ export class StudentBookingComponent implements OnInit {
   }
 
   loadLecturers(schoolId: number): void {
-    this.http.get<Lecturer[]>(`http://localhost:8080/api/lecturers/school/${schoolId}`).subscribe({
+    this.http.get<Lecturer[]>(`http://localhost:8081/api/lecturers/school/${schoolId}`).subscribe({
       next: (lecturers) => {
         this.allLecturers = lecturers;
 
@@ -516,7 +516,7 @@ export class StudentBookingComponent implements OnInit {
         date: string;
         dayOfWeek: string;
         availableSlots: string[];
-      }>(`http://localhost:8080/api/lecturer-availability?lecturerId=${lecturerId}&date=${date}`, {
+      }>(`http://localhost:8081/api/lecturer-availability?lecturerId=${lecturerId}&date=${date}`, {
         headers,
       })
       .subscribe({
@@ -720,7 +720,7 @@ export class StudentBookingComponent implements OnInit {
       .set('reason', this.reasonForVisit)
       .set('reasonDetails', this.otherReasonText || '');
 
-    this.http.post('http://localhost:8080/api/consultations', {}, { params }).subscribe({
+    this.http.post('http://localhost:8081/api/consultations', {}, { params }).subscribe({
       next: (response) => {
         console.log('Consultation created:', response);
 

@@ -25,7 +25,7 @@ export interface ToastMessage {
   providedIn: 'root',
 })
 export class StudentNotificationService {
-  private apiUrl = 'http://localhost:8080/api/notifications';
+  private apiUrl = 'http://localhost:8081/api/notifications';
 
   private refreshSubject = new Subject<void>();
   public refresh$ = this.refreshSubject.asObservable();
@@ -36,7 +36,7 @@ export class StudentNotificationService {
   constructor(
     private http: HttpClient,
     @Inject(PLATFORM_ID) private platformId: Object
-  ) {}
+  ) { }
 
   private getHeaders(): HttpHeaders {
     let headers = new HttpHeaders({

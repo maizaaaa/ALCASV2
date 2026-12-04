@@ -6,16 +6,16 @@ import { Observable } from 'rxjs';
   providedIn: 'root',
 })
 export class LecturerProfileService {
-  private apiUrl = 'http://localhost:8080/api/lecturer-profile';
+  private apiUrl = 'http://localhost:8081/api/lecturer-profile';
 
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient) { }
 
   getMyProfile(): Observable<any> {
     return this.http.get<any>(`${this.apiUrl}/me`);
   }
 
   getMySchedule(): Observable<any[]> {
-    return this.http.get<any[]>('http://localhost:8080/api/lecturer-availability/schedule/me');
+    return this.http.get<any[]>('http://localhost:8081/api/lecturer-availability/schedule/me');
   }
 
   updateMyProfile(profile: any): Observable<any> {

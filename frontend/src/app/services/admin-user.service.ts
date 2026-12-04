@@ -21,12 +21,12 @@ export interface AdminUser {
   providedIn: 'root',
 })
 export class AdminUserService {
-  private apiUrl = 'http://localhost:8080/api/admin/users';
+  private apiUrl = 'http://localhost:8081/api/admin/users';
 
   constructor(
     private http: HttpClient,
     @Inject(PLATFORM_ID) private platformId: Object,
-  ) {}
+  ) { }
 
   getUsers(): Observable<AdminUser[]> {
     if (isPlatformBrowser(this.platformId)) {

@@ -60,12 +60,12 @@ export interface School {
   providedIn: 'root',
 })
 export class AdminReportService {
-  private apiUrl = 'http://localhost:8080/api/admin';
+  private apiUrl = 'http://localhost:8081/api/admin';
 
   constructor(
     private http: HttpClient,
     @Inject(PLATFORM_ID) private platformId: Object
-  ) {}
+  ) { }
 
   private getHeaders(): HttpHeaders {
     let headers = new HttpHeaders();

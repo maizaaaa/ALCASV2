@@ -125,7 +125,7 @@ export class LecturerDashboardComponent implements OnInit {
       rawTime: s.startTime || '00:00:00',
       type: 'CLASS',
       title: s.title || 'Lecture Class',
-      location: this.officeLocation ? `Faculty Lecture Hall (${this.officeLocation})` : 'Faculty Lecture Hall',
+      location: this.officeLocation ? `Faculty Lecture Hall` : 'Faculty Lecture Hall',
       status: 'SCHEDULED',
     }));
 

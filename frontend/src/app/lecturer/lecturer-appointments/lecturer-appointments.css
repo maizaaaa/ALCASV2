@@ -144,6 +144,7 @@
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(440px, 1fr));
   gap: 24px;
+  align-items: start;
 }
 
 .appt-card {

@@ -26,12 +26,12 @@ export interface AcademicCalendarConfig {
   providedIn: 'root',
 })
 export class SystemSettingsService {
-  private apiUrl = 'http://localhost:8080/api/system-settings';
+  private apiUrl = 'http://localhost:8081/api/system-settings';
 
   constructor(
     private http: HttpClient,
     @Inject(PLATFORM_ID) private platformId: object,
-  ) {}
+  ) { }
 
   getAllSettings(): Observable<SystemSetting[]> {
     if (!isPlatformBrowser(this.platformId)) {

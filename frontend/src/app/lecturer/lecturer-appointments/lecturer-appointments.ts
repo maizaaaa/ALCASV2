@@ -64,6 +64,9 @@ export class LecturerAppointmentsComponent implements OnInit, OnDestroy {
   showStudentModal = false;
   selectedStudentInfo: any = null;
 
+  // Expanded appointment details state (shown only when lecturer clicks student name)
+  expandedApptIds: Set<number | string> = new Set();
+
 
   appointments: Appointment[] = [];
   private apptSub!: Subscription;
@@ -151,6 +154,7 @@ export class LecturerAppointmentsComponent implements OnInit, OnDestroy {
             id: consultation.id,
             student: consultation.studentName,
             studentMatric: consultation.studentMatric?.toString() || '',
+            studentEmail: consultation.studentEmail || '',
             lecturer: consultation.lecturerName,
             lecturerId: consultation.lecturerId,
             school: '',
@@ -300,9 +304,7 @@ export class LecturerAppointmentsComponent implements OnInit, OnDestroy {
 
     const appt = this.appointments.find((a) => a.student === studentName);
     const matric = appt?.studentMatric || appt?.matric || '-';
-    const email = matric && matric !== '-'
-      ? `${matric.toLowerCase()}@student.uum.edu.my`
-      : (studentName ? `${studentName.toLowerCase().replace(/\s+/g, '.')}@student.uum.edu.my` : '-');
+    const email = appt?.studentEmail || '-';
 
     return {
       name: studentName || 'Student',
@@ -330,6 +332,19 @@ export class LecturerAppointmentsComponent implements OnInit, OnDestroy {
   closeStudentModal() {
     this.showStudentModal = false;
     this.selectedStudentInfo = null;
+  }
+
+  toggleApptDetails(apptId: number | string): void {
+    if (this.expandedApptIds.has(apptId)) {
+      this.expandedApptIds.delete(apptId);
+    } else {
+      this.expandedApptIds.add(apptId);
+    }
+    this.cdr.detectChanges();
+  }
+
+  isApptExpanded(apptId: number | string): boolean {
+    return this.expandedApptIds.has(apptId);
   }
 
   // --- Quick Actions & Helpers ---

@@ -7,6 +7,7 @@ export interface Consultation {
   studentId: number;
   studentName: string;
   studentMatric: number;
+  studentEmail?: string;
   lecturerId: number;
   lecturerName: string;
   scheduledDate: string;
@@ -31,7 +32,7 @@ export interface Consultation {
   providedIn: 'root',
 })
 export class ConsultationService {
-  private apiUrl = 'http://localhost:8080/api/consultations';
+  private apiUrl = 'http://localhost:8081/api/consultations';
 
   constructor(private http: HttpClient) { }
 
@@ -46,7 +47,7 @@ export class ConsultationService {
   }
 
   getAllConsultations(): Observable<Consultation[]> {
-    return this.http.get<Consultation[]>('http://localhost:8080/api/admin/consultations', {
+    return this.http.get<Consultation[]>('http://localhost:8081/api/admin/consultations', {
       headers: this.getAuthHeaders(),
     });
   }
@@ -160,7 +161,7 @@ export class ConsultationService {
       date: string;
       dayOfWeek: string;
       availableSlots: string[];
-    }>(`http://localhost:8080/api/lecturer-availability?lecturerId=${lecturerId}&date=${date}`, {
+    }>(`http://localhost:8081/api/lecturer-availability?lecturerId=${lecturerId}&date=${date}`, {
       headers: this.getAuthHeaders(),
     });
   }
@@ -174,7 +175,7 @@ export class ConsultationService {
     slotType: string;
     title: string;
   }>> {
-    return this.http.get<any[]>(`http://localhost:8080/api/lecturer-availability/schedule/${lecturerId}`, {
+    return this.http.get<any[]>(`http://localhost:8081/api/lecturer-availability/schedule/${lecturerId}`, {
       headers: this.getAuthHeaders(),
     });
   }

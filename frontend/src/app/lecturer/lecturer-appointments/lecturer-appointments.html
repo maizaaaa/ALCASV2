@@ -59,8 +59,7 @@
           [ngClass]="(appt.isRescheduleRequest ? 'reschedule-request' : appt.status.toLowerCase()) + '-border'">
 
           <div class="appt-header">
-            <div class="student-info clickable" (click)="openStudentModal(appt.student)"
-              title="Click to view full student profile modal">
+            <div class="student-info clickable">
               <div class="avatar">{{ appt.student.charAt(0) }}</div>
               <div>
                 <h3 class="student-name">{{ appt.student }}</h3>
@@ -165,6 +164,7 @@
               <small class="remarks-label">Lecturer Instruction:</small>
               <p class="remarks-text">"{{ appt.remarks }}"</p>
             </div>
+
           </div>
 
           <div class="appt-footer">
@@ -489,76 +489,4 @@
 
     </div>
   </div>
-
-  <!-- Student Quick Info Modal Card -->
-  <div class="modal-backdrop" *ngIf="showStudentModal" (click)="closeStudentModal()">
-    <div class="modal-container student-modal fade-in-up" (click)="$event.stopPropagation()">
-      <div class="modal-header">
-        <div class="student-header-info">
-          <div class="student-avatar-lg">{{ selectedStudentInfo?.name?.charAt(0) }}</div>
-          <div>
-            <h2>{{ selectedStudentInfo?.name }}</h2>
-            <span class="matric-badge">{{ selectedStudentInfo?.matric }}</span>
-          </div>
-        </div>
-        <button class="close-btn" (click)="closeStudentModal()">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="24" height="24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
-          </svg>
-        </button>
-      </div>
-
-      <div class="modal-body student-body">
-        <div class="info-grid">
-          <div class="info-group">
-            <label>Program / Major</label>
-            <p>{{ selectedStudentInfo?.program }}</p>
-          </div>
-          <div class="info-group">
-            <label>Faculty</label>
-            <p>{{ selectedStudentInfo?.faculty }}</p>
-          </div>
-          <div class="info-group">
-            <label>Year & Semester</label>
-            <p>{{ selectedStudentInfo?.yearSemester }} (CGPA: {{ selectedStudentInfo?.cgpa }})</p>
-          </div>
-          <div class="info-group">
-            <label>Academic Advisor</label>
-            <p>{{ selectedStudentInfo?.advisor }}</p>
-          </div>
-          <div class="info-group">
-            <label>Student Email</label>
-            <p>{{ selectedStudentInfo?.email }}</p>
-          </div>
-          <div class="info-group">
-            <label>Phone Number</label>
-            <p>{{ selectedStudentInfo?.phone }}</p>
-          </div>
-        </div>
-        <br>
-        <div class="divider"></div>
-
-        <div class="student-stats-row">
-          <div class="mini-stat">
-            <span class="stat-val">{{ selectedStudentInfo?.completedSessions }}</span>
-            <span class="stat-lbl">Completed Sessions</span>
-          </div>
-          <div class="mini-stat">
-            <span class="stat-val text-green">{{ selectedStudentInfo?.attendanceRate }}</span>
-            <span class="stat-lbl">Attendance Rate</span>
-          </div>
-        </div>
-
-        <div class="last-topic-box">
-          <label>Recent Consultation Topic:</label>
-          <p>"{{ selectedStudentInfo?.lastTopic }}"</p>
-        </div>
-      </div>
-
-      <div class="modal-footer">
-        <button class="btn-solid-blue" (click)="closeStudentModal()">Close Profile</button>
-      </div>
-    </div>
-  </div>
-
 </div>

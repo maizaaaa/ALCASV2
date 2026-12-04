@@ -15,7 +15,7 @@ export interface AuthResponse {
   providedIn: 'root',
 })
 export class AuthService {
-  private apiUrl = 'http://localhost:8080/api/auth';
+  private apiUrl = 'http://localhost:8081/api/auth';
 
   // 1. Initialize with null so SSR doesn't crash on startup
   private currentRoleSubject = new BehaviorSubject<string | null>(null);
@@ -61,11 +61,11 @@ export class AuthService {
   }
 
   getSchools(): Observable<any[]> {
-    return this.http.get<any[]>('http://localhost:8080/api/schools');
+    return this.http.get<any[]>('http://localhost:8081/api/schools');
   }
 
   getProgramsBySchool(schoolId: number): Observable<any[]> {
-    return this.http.get<any[]>(`http://localhost:8080/api/programs/school/${schoolId}`);
+    return this.http.get<any[]>(`http://localhost:8081/api/programs/school/${schoolId}`);
   }
 
   forgotPassword(email: string): Observable<any> {

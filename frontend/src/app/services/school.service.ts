@@ -11,9 +11,9 @@ export interface School {
   providedIn: 'root',
 })
 export class SchoolService {
-  private apiUrl = 'http://localhost:8080/api/schools';
+  private apiUrl = 'http://localhost:8081/api/schools';
 
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient) { }
 
   getSchools(): Observable<School[]> {
     return this.http.get<School[]>(this.apiUrl);

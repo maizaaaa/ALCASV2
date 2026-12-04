@@ -5,6 +5,7 @@ export interface Appointment {
   id: string;
   student: string;
   studentMatric: string;
+  studentEmail?: string;
   matric?: string;
   lecturer: string;
   lecturerId?: number;

@@ -27,6 +27,10 @@ export class LoginComponent implements OnInit {
   isDarkMode: boolean = false;
   showPassword: boolean = false;
 
+  // Role selector dropdown
+  selectedUserType: 'LECTURER' | 'STUDENT' | '' = '';
+  showRoleDropdown: boolean = false;
+
   togglePasswordVisibility() {
     this.showPassword = !this.showPassword;
   }
@@ -77,6 +81,17 @@ export class LoginComponent implements OnInit {
     } else if (lowercaseEmail.length > 0) {
       this.detectedRole = 'LECTURER';
     }
+  }
+
+  toggleRoleDropdown() {
+    this.showRoleDropdown = !this.showRoleDropdown;
+  }
+
+  selectUserType(type: 'LECTURER' | 'STUDENT') {
+    this.selectedUserType = type;
+    this.showRoleDropdown = false;
+    // Also update detectedRole to show hint in email field
+    this.detectedRole = type;
   }
 
   onLogin() {

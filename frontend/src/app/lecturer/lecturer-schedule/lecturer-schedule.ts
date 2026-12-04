@@ -4,7 +4,7 @@ import { Router } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { SidebarLect } from '../../shared/sidebar-lect/sidebar-lect';
-import { SystemSettingsService} from "../../services/system-settings.service";
+import { SystemSettingsService } from "../../services/system-settings.service";
 import { LecturerProfileService } from '../../services/lecturer-profile.service';
 import { LecturerNotificationService } from '../../services/lecturer-notification.service';
 
@@ -78,7 +78,7 @@ export class LecturerScheduleComponent implements OnInit {
     private systemSettingsService: SystemSettingsService,
     private lecturerProfileService: LecturerProfileService,
     private lecturerNotificationService: LecturerNotificationService,
-  ) {}
+  ) { }
 
   ngOnInit(): void {
     this.loadWorkingDays();
@@ -155,7 +155,7 @@ export class LecturerScheduleComponent implements OnInit {
     });
 
     this.http
-      .get<any[]>('http://localhost:8080/api/lecturer-availability/schedule/me', {
+      .get<any[]>('http://localhost:8081/api/lecturer-availability/schedule/me', {
         headers,
       })
       .subscribe({
@@ -187,7 +187,7 @@ export class LecturerScheduleComponent implements OnInit {
     });
 
     this.http
-      .get<any[]>('http://localhost:8080/api/block-out-dates/lecturer/14', {
+      .get<any[]>('http://localhost:8081/api/block-out-dates/lecturer/14', {
         headers,
       })
       .subscribe({
@@ -271,7 +271,7 @@ export class LecturerScheduleComponent implements OnInit {
 
       this.http
         .put(
-          `http://localhost:8080/api/lecturer-availability/schedule/${this.editingSlotId}`,
+          `http://localhost:8081/api/lecturer-availability/schedule/${this.editingSlotId}`,
           requestBody,
           { headers },
         )
@@ -313,7 +313,7 @@ export class LecturerScheduleComponent implements OnInit {
     };
 
     this.http
-      .post('http://localhost:8080/api/lecturer-availability/schedule', requestBody, { headers })
+      .post('http://localhost:8081/api/lecturer-availability/schedule', requestBody, { headers })
       .subscribe({
         next: () => {
           this.lecturerNotificationService.triggerRefresh();
@@ -344,7 +344,7 @@ export class LecturerScheduleComponent implements OnInit {
       });
 
       this.http
-        .delete(`http://localhost:8080/api/lecturer-availability/schedule/${id}`, { headers })
+        .delete(`http://localhost:8081/api/lecturer-availability/schedule/${id}`, { headers })
         .subscribe({
           next: () => {
             this.lecturerNotificationService.triggerRefresh();

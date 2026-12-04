@@ -35,8 +35,8 @@ export interface AdminAttendanceItem {
   providedIn: 'root',
 })
 export class AttendanceService {
-  private apiUrl = 'http://localhost:8080/api/attendance';
-  private adminApiUrl = 'http://localhost:8080/api/admin/attendance';
+  private apiUrl = 'http://localhost:8081/api/attendance';
+  private adminApiUrl = 'http://localhost:8081/api/admin/attendance';
 
   constructor(private http: HttpClient) { }
 

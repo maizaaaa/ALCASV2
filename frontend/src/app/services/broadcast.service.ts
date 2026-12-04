@@ -26,12 +26,12 @@ export interface SendBroadcastPayload {
   providedIn: 'root',
 })
 export class BroadcastService {
-  private apiUrl = 'http://localhost:8080/api/admin/broadcasts';
+  private apiUrl = 'http://localhost:8081/api/admin/broadcasts';
 
   constructor(
     private http: HttpClient,
     @Inject(PLATFORM_ID) private platformId: Object
-  ) {}
+  ) { }
 
   private getHeaders(): HttpHeaders {
     let headers = new HttpHeaders({

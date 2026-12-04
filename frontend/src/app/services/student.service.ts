@@ -27,9 +27,9 @@ export interface StudentClassSchedule {
 })
 export class StudentService {
 
-  private apiUrl = 'http://localhost:8080/api/student';
+  private apiUrl = 'http://localhost:8081/api/student';
 
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient) { }
 
   getMyProfile(): Observable<StudentProfile> {
     return this.http.get<StudentProfile>(

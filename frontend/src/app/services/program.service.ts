@@ -11,9 +11,9 @@ export interface Program {
   providedIn: 'root',
 })
 export class ProgramService {
-  private apiUrl = 'http://localhost:8080/api/programs';
+  private apiUrl = 'http://localhost:8081/api/programs';
 
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient) { }
 
   getProgramsBySchool(schoolId: number): Observable<Program[]> {
     return this.http.get<Program[]>(`${this.apiUrl}/school/${schoolId}`);
