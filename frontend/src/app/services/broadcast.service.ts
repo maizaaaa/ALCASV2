@@ -26,7 +26,7 @@ export interface SendBroadcastPayload {
   providedIn: 'root',
 })
 export class BroadcastService {
-  private apiUrl = 'http://localhost:8081/api/admin/broadcasts';
+  private apiUrl = 'https://alcas-backend.onrender.com/api/admin/broadcasts';
 
   constructor(
     private http: HttpClient,

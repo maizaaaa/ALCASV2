@@ -11,7 +11,7 @@ export interface Program {
   providedIn: 'root',
 })
 export class ProgramService {
-  private apiUrl = 'http://localhost:8081/api/programs';
+  private apiUrl = 'https://alcas-backend.onrender.com/api/programs';
 
   constructor(private http: HttpClient) { }
 

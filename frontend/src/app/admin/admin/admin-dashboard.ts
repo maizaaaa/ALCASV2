@@ -148,7 +148,7 @@ export class AdminDashboardComponent implements OnInit {
       headers['Authorization'] = token.startsWith('Bearer ') ? token : `Bearer ${token}`;
     }
 
-    this.http.get<AdminDashboardData>('http://localhost:8081/api/admin/dashboard', { headers }).subscribe({
+    this.http.get<AdminDashboardData>('https://alcas-backend.onrender.com/api/admin/dashboard', { headers }).subscribe({
       next: (data) => {
         if (data) {
           if (data.stats) {
@@ -242,7 +242,7 @@ export class AdminDashboardComponent implements OnInit {
     }
 
     // Retrieve consultations from database to strictly export appointments for TODAY
-    this.http.get<any[]>('http://localhost:8081/api/admin/consultations', { headers }).subscribe({
+    this.http.get<any[]>('https://alcas-backend.onrender.com/api/admin/consultations', { headers }).subscribe({
       next: (allConsultations) => {
         // Filter strictly for TODAY's date (covering completed, no-show, rejected, cancelled, pending, confirmed, etc.)
         const todayOnly = (allConsultations || []).filter(c => c.scheduledDate === todayDateStr);

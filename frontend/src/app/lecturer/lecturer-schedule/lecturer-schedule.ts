@@ -155,7 +155,7 @@ export class LecturerScheduleComponent implements OnInit {
     });
 
     this.http
-      .get<any[]>('http://localhost:8081/api/lecturer-availability/schedule/me', {
+      .get<any[]>('https://alcas-backend.onrender.com/api/lecturer-availability/schedule/me', {
         headers,
       })
       .subscribe({
@@ -187,7 +187,7 @@ export class LecturerScheduleComponent implements OnInit {
     });
 
     this.http
-      .get<any[]>('http://localhost:8081/api/block-out-dates/lecturer/14', {
+      .get<any[]>('https://alcas-backend.onrender.com/api/block-out-dates/lecturer/14', {
         headers,
       })
       .subscribe({
@@ -271,7 +271,7 @@ export class LecturerScheduleComponent implements OnInit {
 
       this.http
         .put(
-          `http://localhost:8081/api/lecturer-availability/schedule/${this.editingSlotId}`,
+          `https://alcas-backend.onrender.com/api/lecturer-availability/schedule/${this.editingSlotId}`,
           requestBody,
           { headers },
         )
@@ -313,7 +313,7 @@ export class LecturerScheduleComponent implements OnInit {
     };
 
     this.http
-      .post('http://localhost:8081/api/lecturer-availability/schedule', requestBody, { headers })
+      .post('https://alcas-backend.onrender.com/api/lecturer-availability/schedule', requestBody, { headers })
       .subscribe({
         next: () => {
           this.lecturerNotificationService.triggerRefresh();
@@ -344,7 +344,7 @@ export class LecturerScheduleComponent implements OnInit {
       });
 
       this.http
-        .delete(`http://localhost:8081/api/lecturer-availability/schedule/${id}`, { headers })
+        .delete(`https://alcas-backend.onrender.com/api/lecturer-availability/schedule/${id}`, { headers })
         .subscribe({
           next: () => {
             this.lecturerNotificationService.triggerRefresh();

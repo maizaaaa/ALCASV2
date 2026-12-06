@@ -26,7 +26,7 @@ export interface AcademicCalendarConfig {
   providedIn: 'root',
 })
 export class SystemSettingsService {
-  private apiUrl = 'http://localhost:8081/api/system-settings';
+  private apiUrl = 'https://alcas-backend.onrender.com/api/system-settings';
 
   constructor(
     private http: HttpClient,

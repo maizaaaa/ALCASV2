@@ -21,7 +21,7 @@ export interface AdminUser {
   providedIn: 'root',
 })
 export class AdminUserService {
-  private apiUrl = 'http://localhost:8081/api/admin/users';
+  private apiUrl = 'https://alcas-backend.onrender.com/api/admin/users';
 
   constructor(
     private http: HttpClient,

@@ -11,7 +11,7 @@ export interface School {
   providedIn: 'root',
 })
 export class SchoolService {
-  private apiUrl = 'http://localhost:8081/api/schools';
+  private apiUrl = 'https://alcas-backend.onrender.com/api/schools';
 
   constructor(private http: HttpClient) { }
 

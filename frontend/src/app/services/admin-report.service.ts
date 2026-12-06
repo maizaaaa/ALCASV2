@@ -60,7 +60,7 @@ export interface School {
   providedIn: 'root',
 })
 export class AdminReportService {
-  private apiUrl = 'http://localhost:8081/api/admin';
+  private apiUrl = 'https://alcas-backend.onrender.com/api/admin';
 
   constructor(
     private http: HttpClient,

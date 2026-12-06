@@ -86,7 +86,7 @@ public class SecurityConfig {
                         .requestMatchers("/api/block-out-dates/**").hasRole("LECTURER")
                         .requestMatchers("/api/attendance/mark").hasRole("LECTURER")
                         .requestMatchers("/api/attendance/lecturer/**").hasRole("LECTURER")
-                        .requestMatchers("/api/admin/**").permitAll()
+                        .requestMatchers("/api/admin/**").hasRole("ADMIN")
                         .requestMatchers("/api/notifications/**").permitAll()
                         .requestMatchers("/api/schools", "/api/schools/**", "/api/programs", "/api/programs/**").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/system-settings/**").authenticated()

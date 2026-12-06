@@ -27,7 +27,7 @@ export interface StudentClassSchedule {
 })
 export class StudentService {
 
-  private apiUrl = 'http://localhost:8081/api/student';
+  private apiUrl = 'https://alcas-backend.onrender.com/api/student';
 
   constructor(private http: HttpClient) { }
 

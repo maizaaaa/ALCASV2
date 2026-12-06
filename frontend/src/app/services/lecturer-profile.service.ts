@@ -6,7 +6,7 @@ import { Observable } from 'rxjs';
   providedIn: 'root',
 })
 export class LecturerProfileService {
-  private apiUrl = 'http://localhost:8081/api/lecturer-profile';
+  private apiUrl = 'https://alcas-backend.onrender.com/api/lecturer-profile';
 
   constructor(private http: HttpClient) { }
 
@@ -15,7 +15,7 @@ export class LecturerProfileService {
   }
 
   getMySchedule(): Observable<any[]> {
-    return this.http.get<any[]>('http://localhost:8081/api/lecturer-availability/schedule/me');
+    return this.http.get<any[]>('https://alcas-backend.onrender.com/api/lecturer-availability/schedule/me');
   }
 
   updateMyProfile(profile: any): Observable<any> {

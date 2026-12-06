@@ -32,7 +32,7 @@ export interface Consultation {
   providedIn: 'root',
 })
 export class ConsultationService {
-  private apiUrl = 'http://localhost:8081/api/consultations';
+  private apiUrl = 'https://alcas-backend.onrender.com/api/consultations';
 
   constructor(private http: HttpClient) { }
 
@@ -47,7 +47,7 @@ export class ConsultationService {
   }
 
   getAllConsultations(): Observable<Consultation[]> {
-    return this.http.get<Consultation[]>('http://localhost:8081/api/admin/consultations', {
+    return this.http.get<Consultation[]>('https://alcas-backend.onrender.com/api/admin/consultations', {
       headers: this.getAuthHeaders(),
     });
   }
@@ -161,7 +161,7 @@ export class ConsultationService {
       date: string;
       dayOfWeek: string;
       availableSlots: string[];
-    }>(`http://localhost:8081/api/lecturer-availability?lecturerId=${lecturerId}&date=${date}`, {
+    }>(`https://alcas-backend.onrender.com/api/lecturer-availability?lecturerId=${lecturerId}&date=${date}`, {
       headers: this.getAuthHeaders(),
     });
   }
@@ -175,7 +175,7 @@ export class ConsultationService {
     slotType: string;
     title: string;
   }>> {
-    return this.http.get<any[]>(`http://localhost:8081/api/lecturer-availability/schedule/${lecturerId}`, {
+    return this.http.get<any[]>(`https://alcas-backend.onrender.com/api/lecturer-availability/schedule/${lecturerId}`, {
       headers: this.getAuthHeaders(),
     });
   }

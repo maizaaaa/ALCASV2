@@ -25,7 +25,7 @@ export interface ToastMessage {
   providedIn: 'root',
 })
 export class StudentNotificationService {
-  private apiUrl = 'http://localhost:8081/api/notifications';
+  private apiUrl = 'https://alcas-backend.onrender.com/api/notifications';
 
   private refreshSubject = new Subject<void>();
   public refresh$ = this.refreshSubject.asObservable();
