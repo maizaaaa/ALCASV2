@@ -34,3 +34,67 @@ In conclusion, ALCAS demonstrates the successful design, implementation, and val
 * **Backend:** Java, Spring Boot (RESTful APIs)
 * **Database:** MySQL
 * **Tools & Testing:** Git, GitHub, Postman
+
+## Links for Docker Images
+* **Docker Image (Backend)**:
+* **Docker Image (Frontend)**:
+
+## Instructions on how to run Docker.
+Step 1: Clone the repository to your local machine.
+```
+git clone 
+```
+
+Step 2: Open your terminal or IDE (e.g., IntelliJ IDEA).
+
+Step 3: Navigate to the backend directory.
+```
+cd backend
+```
+
+Step 4: Stop and remove any existing containers to avoid port conflicts.
+```
+docker-compose down
+```
+
+Step 5:Package the Spring Boot application (skipping tests for a faster build).
+```
+mvn clean package -DskipTests
+```
+
+Step 6: Return to the root directory.
+```
+cd ..
+```
+
+Step 7: Build and start both the frontend and backend services.
+```
+docker-compose up --build -d
+```
+
+Step 8: Access the Application In Local.
+
+Frontend:
+```
+http://localhost:80
+```
+
+Backend: 
+``` 
+http://localhost:8080
+```
+
+## Link for Cloud Deployment
+Frontend: 
+```
+https://alcas-frontend.onrender.com/login
+```
+
+Default General Admin - Email:
+```
+admin.test@example.com
+```
+Password:
+```
+Admin123!
+```
